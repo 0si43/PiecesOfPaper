@@ -1,2 +1,0 @@
-- [x] Correct the PKDrawing stub path in CLAUDE.md (issue #339, PR #340)
-  - `PiecesOfPaperTests/PKDrawingStub.swift` does not exist; the file is `PiecesOfPaperTests/PKDrawing+Stub.swift`
