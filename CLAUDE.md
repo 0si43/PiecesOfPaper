@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 - Known pitfalls (PencilKit, Xcode, pbxproj): see [docs/GOTCHAS.md](docs/GOTCHAS.md)
-- Progress log: see [docs/PROGRESS.md](docs/PROGRESS.md). When resuming work, read its Current Status and any unconsolidated fragments in [docs/progress/](docs/progress/)
+- When resuming work, check the open issues and pull requests. The reasoning behind a change goes in its PR body; a pitfall that the code cannot show goes in docs/GOTCHAS.md
 
 ## Scope
 
@@ -50,8 +50,3 @@ xcodebuild -project <absolute path>/PiecesOfPaper.xcodeproj -scheme PiecesOfPape
 ## Repository-wide mechanical changes
 
 - A commit that rewrites many files mechanically (header removal, reformatting) must have its SHA appended to `.git-blame-ignore-revs`, in a follow-up commit within the same PR. GitHub honors the file automatically; locally it needs `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
-
-## Progress workflow
-
-- Every PR includes one new fragment file `docs/progress/YYYY-MM-DD-<slug>.md` instead of editing `docs/PROGRESS.md` directly (format: [docs/progress/README.md](docs/progress/README.md)).
-- In `docs/PROGRESS.md`, only the Current Status section is edited by hand. The Work Log is written exclusively by `swift scripts/consolidate-progress.swift`, run on the user's request, one run at a time, with the result in a chore PR.
