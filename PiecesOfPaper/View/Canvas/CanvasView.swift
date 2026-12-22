@@ -3,7 +3,7 @@ import PencilKit
 import StoreKit
 
 struct CanvasView: View {
-    @State private var note: NoteData
+    @Bindable private var session: CanvasSession
     @Environment(NoteStore.self) private var noteStore
     @Environment(PreferenceStore.self) private var preferenceStore
     @Environment(\.dismiss) private var dismiss
@@ -14,19 +14,15 @@ struct CanvasView: View {
     @State private var canvasView = PKCanvasView()
     @State private var toolPicker = PKToolPicker()
     // Not persisted and not reset in onAppear: RootSplitView gives the cover an
-    // .id(note.id), so switching notes rebuilds this view with the initial value
+    // .id(session.id), so switching notes rebuilds this view with the initial value
     @State private var hideExceptPaper = false
     @State private var isShowActivityView = false
     @State private var showUnsavedAlert = false
     @State private var showDrawingInformation = false
-    @State private var showSaveFailedAlert = false
     @State private var showFingerDrawingNotice = false
-    @State private var saveFailedMessage = ""
-    @State private var savingDrawing: PKDrawing?
-    @State private var queuedSave: (drawing: PKDrawing, completion: ((Bool) -> Void)?)?
 
-    init(note: NoteData) {
-        self._note = State(initialValue: note)
+    init(session: CanvasSession) {
+        self.session = session
     }
 
     private var tapGesture: some Gesture {
@@ -65,39 +61,6 @@ struct CanvasView: View {
         showFingerDrawingNotice = true
     }
 
-    private func hasUnsavedChanges() -> Bool {
-        let drawing = canvasView.drawing
-        return drawing != note.entity.drawing
-            && drawing != savingDrawing
-            && drawing != queuedSave?.drawing
-    }
-
-    // Saves are serialized: concurrent UIDocument writes to one file can complete
-    // out of order and resurrect an older drawing
-    private func save(drawing: PKDrawing, completion: ((Bool) -> Void)? = nil) {
-        guard savingDrawing == nil else {
-            queuedSave = (drawing, completion)
-            return
-        }
-        savingDrawing = drawing
-        Task {
-            do {
-                note = try await noteStore.save(drawing: drawing, to: note)
-                savingDrawing = nil
-                completion?(true)
-            } catch {
-                savingDrawing = nil
-                saveFailedMessage = error.localizedDescription
-                showSaveFailedAlert = true
-                completion?(false)
-            }
-            if let next = queuedSave {
-                queuedSave = nil
-                save(drawing: next.drawing, completion: next.completion)
-            }
-        }
-    }
-
     var body: some View {
         GeometryReader { geometry in
             canvas(windowSize: geometry.size)
@@ -112,11 +75,11 @@ struct CanvasView: View {
                             // close over the whole view, which reads @Environment outside body
                             isAutoSaveEnabled: { [preferenceStore] in preferenceStore.enabledAutoSave },
                             isInfiniteScrollEnabled: { [preferenceStore] in preferenceStore.enabledInfiniteScroll },
-                            saveAction: { save(drawing: $0) },
+                            saveAction: { [session] in session.drawingDidChange($0) },
                             onToggleUI: { toggleUIVisibility() },
                             onRevealUI: { revealUI() })
         .onAppear {
-            canvasView.drawing = note.entity.drawing
+            canvasView.drawing = session.note.entity.drawing
             initialContentSize(windowSize: windowSize)
             presentFingerDrawingNoticeIfNeeded()
         }
@@ -136,10 +99,10 @@ struct CanvasView: View {
             Text("Save changes?")
         }
         .alert("Failed to save the note",
-               isPresented: $showSaveFailedAlert) {
+               isPresented: $session.isShowingSaveFailure) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Your latest changes may not be persisted.\n\(saveFailedMessage)")
+            Text("Your latest changes may not be persisted.\n\(session.saveFailedMessage)")
         }
         .alert("Drawing with your finger", isPresented: $showFingerDrawingNotice) {
             Button("OK", role: .cancel) { fingerDrawingNoticeAcknowledged = true }
@@ -159,17 +122,12 @@ struct CanvasView: View {
     @ViewBuilder
     private var unsavedAlertActions: some View {
         Button {
-            save(drawing: canvasView.drawing) { success in
-                if success {
-                    closeCanvas()
-                } else {
-                    setToolPickerVisible(!hideExceptPaper)
-                }
-            }
+            saveAndClose()
         } label: {
             Text("Save")
         }
         Button(role: .destructive) {
+            session.discardPendingChanges()
             dismiss()
         } label: {
             Text("Discard")
@@ -227,7 +185,7 @@ struct CanvasView: View {
             }
             .accessibilityLabel("Note Information")
             .popover(isPresented: $showDrawingInformation) {
-                NoteInformationView(note: note)
+                NoteInformationView(note: session.note)
             }
             Button {
                 setToolPickerVisible(false)
@@ -278,18 +236,34 @@ struct CanvasView: View {
     // Read when the sheet is presented, not on every body evaluation: this renders the whole
     // drawing twice at display scale, and the body re-runs on every autosave
     private var shareActivityItems: [Any] {
-        [NoteShareItemSource(image: note.entity.drawing.lightModeImage(scale: displayScale),
-                             updatedDate: note.entity.updatedDate)]
+        [NoteShareItemSource(image: session.latestDrawing.lightModeImage(scale: displayScale),
+                             updatedDate: session.note.entity.updatedDate)]
     }
 
     private func done() {
-        if hasUnsavedChanges() {
-            setToolPickerVisible(false)
-            showUnsavedAlert = true
+        guard session.hasUnsavedChanges(comparedTo: canvasView.drawing) else {
+            closeCanvas()
             return
         }
+        // The debounce leaves the last strokes unsaved for a moment, which is no
+        // reason to ask. After a failed save it is: only the alert offers a way
+        // out that does not depend on the next save succeeding
+        if preferenceStore.enabledAutoSave, !session.lastSaveFailed {
+            saveAndClose()
+        } else {
+            setToolPickerVisible(false)
+            showUnsavedAlert = true
+        }
+    }
 
-        closeCanvas()
+    private func saveAndClose() {
+        Task {
+            if await session.save(canvasView.drawing) {
+                closeCanvas()
+            } else {
+                setToolPickerVisible(!hideExceptPaper)
+            }
+        }
     }
 
     private func closeCanvas() {
@@ -309,7 +283,7 @@ struct CanvasView: View {
 
 #if DEBUG
 #Preview {
-    CanvasView(note: NoteData.createTestData())
+    CanvasView(session: CanvasSession(note: NoteData.createTestData()) { _, note in note })
         .environment(NoteStore())
         .environment(PreferenceStore())
 }

@@ -50,13 +50,13 @@ struct RootSplitView: View {
         }
         // Inside the .environment chain: cover content only inherits values
         // injected outside its attachment point
-        .fullScreenCover(item: $noteStore.openedNote) { note in
+        .fullScreenCover(item: $noteStore.canvasSession) { session in
             NavigationStack {
-                CanvasView(note: note)
+                CanvasView(session: session)
             }
-            // CanvasView seeds its @State from init, so an identity change is
-            // what swaps the drawing when openedNote is replaced mid-cover
-            .id(note.id)
+            // CanvasView keeps its canvas in @State, so an identity change is
+            // what swaps the drawing when the session is replaced mid-cover
+            .id(session.id)
         }
         .onAppear {
             noteStore.onLegacyTagsDecoded = { tagStore.restoreIfEmpty($0) }
@@ -87,7 +87,10 @@ struct RootSplitView: View {
                 preferenceStore.refreshCloudAvailability()
                 guard !preferenceStore.cloudAvailability.isDegraded else { return }
                 noteStore.sceneDidBecomeActive()
+            case .inactive:
+                noteStore.flushOpenCanvas()
             case .background:
+                noteStore.flushOpenCanvas()
                 noteStore.sceneDidEnterBackground()
                 noteStore.flushMetadataCache()
             default:

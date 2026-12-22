@@ -25,8 +25,16 @@ final class NoteStore {
     // MARK: - UI state
     var isLoading = true
     /// Single source of truth for canvas presentation: new notes, thumbnail
-    /// taps, and external opens all present by assigning this
-    var openedNote: NoteData?
+    /// taps, and external opens all present by assigning openedNote, which
+    /// builds the session
+    var canvasSession: CanvasSession? {
+        didSet {
+            guard oldValue !== canvasSession else { return }
+            transitionCanvas(from: oldValue, to: canvasSession)
+        }
+    }
+    /// The latest open/close of the canvas document, driven by NoteStore+Canvas
+    @ObservationIgnored var canvasTransition: Task<Void, Never>?
     private(set) var isHandlingExternalOpen = false
     private(set) var externalOpenTask: Task<Void, Never>?
     private var securityScopedUrl: URL?
@@ -276,9 +284,10 @@ extension NoteStore {
             }
             // Swap scopes only after a successful open: releasing earlier would
             // break autosave of the still-presented previous note on failure
-            releaseSecurityScope()
+            let previousScope = securityScopedUrl
             securityScopedUrl = scopedUrl
             openedNote = note
+            releaseSecurityScope(previousScope, after: canvasTransition)
             salvageLegacyTags(of: note)
         } catch {
             scopedUrl?.stopAccessingSecurityScopedResource()
@@ -289,12 +298,14 @@ extension NoteStore {
     }
 
     /// Held while the note is open (autosave writes back to the scoped URL) and
-    /// released only when the next external open succeeds. Dismissal keeps it:
-    /// releasing there would race the final in-flight autosave, whose sandboxed
-    /// write the revoked scope would deny
-    private func releaseSecurityScope() {
-        securityScopedUrl?.stopAccessingSecurityScopedResource()
-        securityScopedUrl = nil
+    /// released only when the next external open succeeds, once the replaced
+    /// session has written its last drawing: a revoked scope would deny that write
+    private func releaseSecurityScope(_ url: URL?, after transition: Task<Void, Never>?) {
+        guard let url else { return }
+        Task {
+            await transition?.value
+            url.stopAccessingSecurityScopedResource()
+        }
     }
 }
 
