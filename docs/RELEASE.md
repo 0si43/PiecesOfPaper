@@ -10,6 +10,8 @@
 | `upload` | The above, then upload and wait for processing | A TestFlight build |
 | `submit` | The above, then What's New, build selection, submission for review and a draft GitHub release | App Review |
 
+Every stage first checks that the newest entry in `PiecesOfPaper/Model/ReleaseNote.swift` (the in-app What's New page) is for the version being released, and stops if it is not. The workflow does not write that entry: it is app code, so it goes through a pull request.
+
 An approved version is **not** released automatically: the release type is always set to manual.
 
 ## Running it
@@ -22,9 +24,10 @@ gh workflow run release.yml --ref main -f version=4.0.2 -f stage=submit \
 When an agent is asked to release:
 
 1. List what merged since the last tag, and check that anything needing a physical device (see CLAUDE.md) has been verified on one
-2. Draft What's New in Japanese and English
-3. Show the maintainer the version, the commit and both texts, and run `stage=submit` only after they approve those
-4. Follow the run with `gh run watch`, and report the result
+2. Draft What's New in Japanese and English, for the store and for the in-app page
+3. If `ReleaseNote.swift` has no entry for the version, open a pull request that adds it with its translations, and wait for the maintainer to merge it
+4. Show the maintainer the version, the commit and both texts, and run `stage=submit` only after they approve those
+5. Follow the run with `gh run watch`, and report the result
 
 After approval, the maintainer releases the version in App Store Connect and publishes the draft GitHub release, which creates the tag.
 

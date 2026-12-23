@@ -11,6 +11,7 @@ place, so a run that failed halfway can be repeated.
 
 import argparse
 import os
+import pathlib
 import re
 import sys
 import time
@@ -19,6 +20,7 @@ import jwt
 import requests
 
 API = "https://api.appstoreconnect.apple.com"
+RELEASE_NOTES = pathlib.Path(__file__).parents[2] / "PiecesOfPaper/Model/ReleaseNote.swift"
 WHATS_NEW_LIMIT = 4000
 MAX_ATTEMPTS = 4
 POLL_SECONDS = 30
@@ -108,6 +110,18 @@ def whats_new(env):
         if len(text) > WHATS_NEW_LIMIT:
             raise ReleaseError(f"What's New for {language!r} is {len(text)} characters, over {WHATS_NEW_LIMIT}")
     return texts
+
+
+def check_release_note(source, version):
+    """Raises unless the newest entry of the in-app What's New page is for `version`."""
+    newest = re.search(r'\bReleaseNote\(\s*version:\s*"([^"]+)"', source)
+    if not newest:
+        raise ReleaseError(f"No release note found in {RELEASE_NOTES.name}")
+    if newest[1] != version:
+        raise ReleaseError(
+            f"The in-app What's New page starts at {newest[1]}, not {version}. "
+            f"Add {version} to {RELEASE_NOTES.name} on main first"
+        )
 
 
 def fetch_versions(client, app_id):
@@ -301,6 +315,8 @@ def main(argv=None, env=os.environ):
     args = parser.parse_args(argv)
     try:
         parse_version(args.version)
+        if args.command == "preflight":
+            check_release_note(RELEASE_NOTES.read_text(encoding="utf-8"), args.version)
         app_id = env.get("ASC_APP_ID", "").strip()
         if not app_id:
             raise ReleaseError("Missing environment variables: ASC_APP_ID")

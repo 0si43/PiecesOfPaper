@@ -83,6 +83,39 @@ class PreflightTests(unittest.TestCase):
             asc_release.preflight(client, "1", "4.0.2", "submit", ENV)
 
 
+class ReleaseNoteTests(unittest.TestCase):
+    def test_only_the_newest_entry_counts(self):
+        source = """
+            let version: String
+            static let all: [ReleaseNote] = [
+                ReleaseNote(
+                    version: "4.0.2",
+                    highlights: ["Fixes"]
+                ),
+                ReleaseNote(version: "4.0.1", highlights: [])
+            ]
+        """
+        asc_release.check_release_note(source, "4.0.2")
+        for version in ("4.0.3", "4.0.1"):
+            with self.subTest(version=version), self.assertRaisesRegex(ReleaseError, "starts at 4.0.2"):
+                asc_release.check_release_note(source, version)
+
+    def test_stops_when_no_entry_is_found(self):
+        with self.assertRaisesRegex(ReleaseError, "No release note"):
+            asc_release.check_release_note("static let all: [ReleaseNote] = []", "4.0.2")
+
+    def test_reads_the_real_file(self):
+        # Fails in CI, not on release day, if the file moves or changes shape
+        with self.assertRaisesRegex(ReleaseError, r"starts at \d+\.\d+\.\d+, not 0\.0\.0"):
+            asc_release.check_release_note(asc_release.RELEASE_NOTES.read_text(encoding="utf-8"), "0.0.0")
+
+    def test_preflight_stops_before_contacting_apple(self):
+        with mock.patch.object(asc_release, "Client") as client:
+            code = asc_release.main(["preflight", "--version", "0.0.0", "--stage", "build"], {"ASC_APP_ID": "1"})
+        self.assertEqual(code, 1)
+        client.assert_not_called()
+
+
 class SubmitTests(unittest.TestCase):
     def test_creates_the_version_and_submits_last(self):
         client = FakeClient([version("4.0.1", "READY_FOR_DISTRIBUTION")], [build(32)])
