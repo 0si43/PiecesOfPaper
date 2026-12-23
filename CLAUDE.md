@@ -23,7 +23,8 @@ xcodebuild -project <absolute path>/PiecesOfPaper.xcodeproj -scheme PiecesOfPape
   -destination 'platform=iOS Simulator,name=<simulator name>' build   # or: test
 ```
 
-- Pass `-project` as an absolute path; the `platform=iOS Simulator,` prefix is required (see docs/GOTCHAS.md for both).
+- Pass `-project` as an absolute path: the shell can fall back to its launch directory, and a relative path then builds another checkout's project.
+- Keep the `platform=iOS Simulator,` prefix: without it, xcodebuild intermittently fails with "Unable to find a destination".
 
 ## Lint
 
