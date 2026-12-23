@@ -2,6 +2,7 @@
 
 - Known pitfalls (PencilKit, Xcode, pbxproj): see [docs/GOTCHAS.md](docs/GOTCHAS.md)
 - When resuming work, check the open issues and pull requests. The reasoning behind a change goes in its PR body; a pitfall that the code cannot show goes in docs/GOTCHAS.md
+- Releasing to the App Store, or being asked to: follow [docs/RELEASE.md](docs/RELEASE.md)
 
 ## Scope
 

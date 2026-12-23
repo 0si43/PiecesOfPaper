@@ -1,0 +1,200 @@
+name: Release
+
+# Usage and setup: docs/RELEASE.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (X.Y.Z)"
+        required: true
+      stage:
+        description: "How far to go: build (sign only), upload (TestFlight), submit (App Review)"
+        type: choice
+        options: [build, upload, submit]
+        default: build
+      whats_new_ja:
+        description: "What's New in Japanese (submit only)"
+        required: false
+      whats_new_en:
+        description: "What's New in English (submit only)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  ASC_APP_ID: "1511690088"
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: app-store
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    outputs:
+      build: ${{ steps.asc.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/release/requirements.txt
+      - name: Check App Store Connect and pick the build number
+        id: asc
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          STAGE: ${{ inputs.stage }}
+          WHATS_NEW_JA: ${{ inputs.whats_new_ja }}
+          WHATS_NEW_EN: ${{ inputs.whats_new_en }}
+        run: |
+          set -o pipefail
+          python scripts/release/asc_release.py preflight --version "$VERSION" --stage "$STAGE" | tee -a "$GITHUB_OUTPUT"
+      - name: Check that the tag is free
+        run: |
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$VERSION")" ]; then
+            echo "Tag $VERSION already exists" >&2
+            exit 1
+          fi
+      - name: Wait for the tests on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          run=$(gh run list --workflow test.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -z "$run" ]; then
+            echo "No test run found for $GITHUB_SHA" >&2
+            exit 1
+          fi
+          gh run watch "$run" --exit-status --interval 30 > /dev/null || {
+            echo "The tests did not pass: https://github.com/$GH_REPO/actions/runs/$run" >&2
+            exit 1
+          }
+
+  build:
+    needs: preflight
+    runs-on: xcode-27
+    timeout-minutes: 45
+    environment: app-store
+    env:
+      BUILD: ${{ needs.preflight.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned to the version the app is checked with on a device. The SDK also changes behavior:
+      # an app built with the iOS 26 SDK is letterboxed on iPhone Duo
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -switch /Applications/Xcode_27.3.app
+          xcodebuild -version
+      - name: Archive
+        run: |
+          scripts/release/archive.sh "$VERSION" "$BUILD" "$RUNNER_TEMP/app.xcarchive"
+          # The SwiftLint build phase can rewrite sources; ship exactly what is on main
+          git diff --exit-code -- '*.swift'
+      - name: Sign for the App Store
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/keys"
+          (umask 077; printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8")
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            -exportOptionsPlist scripts/release/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Check that iCloud survived signing
+        run: |
+          unzip -q "$RUNNER_TEMP/export/Pieces of Paper.ipa" -d "$RUNNER_TEMP/ipa"
+          codesign -d --entitlements - --xml "$RUNNER_TEMP/ipa/Payload/Pieces of Paper.app" > "$RUNNER_TEMP/entitlements.plist"
+          plutil -p "$RUNNER_TEMP/entitlements.plist"
+          grep -q 'iCloud.Individual.LikeAPaper' "$RUNNER_TEMP/entitlements.plist"
+      - name: Upload
+        if: inputs.stage != 'build'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/keys" xcrun altool --upload-app -t ios \
+            -f "$RUNNER_TEMP/export/Pieces of Paper.ipa" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+  # Separate from `build` so that "Re-run failed jobs" repeats this without uploading again
+  submit:
+    needs: [preflight, build]
+    if: inputs.stage != 'build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: app-store
+    permissions:
+      contents: write
+    env:
+      BUILD: ${{ needs.preflight.outputs.build }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/release/requirements.txt
+      - name: Wait for App Store Connect to process the build
+        run: python scripts/release/asc_release.py wait --version "$VERSION" --build "$BUILD"
+      - name: Submit for review
+        if: inputs.stage == 'submit'
+        env:
+          WHATS_NEW_JA: ${{ inputs.whats_new_ja }}
+          WHATS_NEW_EN: ${{ inputs.whats_new_en }}
+        run: python scripts/release/asc_release.py submit --version "$VERSION" --build "$BUILD"
+      - name: Draft the GitHub release
+        if: inputs.stage == 'submit'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.whats_new_en }}
+        run: |
+          if ! gh release view "$VERSION" > /dev/null 2>&1; then
+            gh release create "$VERSION" --draft --target "$GITHUB_SHA" --title "$VERSION" --notes "$NOTES"
+          fi
+
+  notify:
+    needs: [preflight, build, submit]
+    if: always() && needs.preflight.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: app-store
+    steps:
+      - name: Post the result to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          STAGE: ${{ inputs.stage }}
+          BUILD: ${{ needs.preflight.outputs.build }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not set; skipping"
+            exit 0
+          fi
+          if [ "$FAILED" = true ]; then result="failed"; else result="finished"; fi
+          jq -n --arg text "**Pieces of Paper $VERSION (${BUILD:-no build})**: $STAGE $result"$'\n'"$RUN_URL" \
+            '{content: $text, allowed_mentions: {parse: []}}' \
+            | curl -sS --fail -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL"
