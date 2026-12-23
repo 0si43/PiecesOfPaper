@@ -11,7 +11,7 @@ struct CanvasView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("review_requested") private var reviewRequested = false
     @AppStorage("finger_drawing_notice_acknowledged") private var fingerDrawingNoticeAcknowledged = false
-    @State private var canvasView = PKCanvasView()
+    @State private var canvasView: PKCanvasView = KeyboardlessCanvasView()
     @State private var toolPicker = PKToolPicker()
     // Not persisted and not reset in onAppear: RootSplitView gives the cover an
     // .id(session.id), so switching notes rebuilds this view with the initial value
@@ -65,6 +65,9 @@ struct CanvasView: View {
         GeometryReader { geometry in
             canvas(windowSize: geometry.size)
         }
+        // Resizing the canvas makes PencilKit drop the lasso selection. KeyboardlessCanvasView
+        // already keeps the keyboard away; this holds the size if one appears regardless
+        .ignoresSafeArea(.keyboard)
     }
 
     private func canvas(windowSize: CGSize) -> some View {
