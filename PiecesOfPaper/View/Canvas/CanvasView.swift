@@ -68,6 +68,16 @@ struct CanvasView: View {
         // Resizing the canvas makes PencilKit drop the lasso selection. KeyboardlessCanvasView
         // already keeps the keyboard away; this holds the size if one appears regardless
         .ignoresSafeArea(.keyboard)
+        // Strokes would otherwise be cut off along an edge that a blank sheet does not show; on
+        // iPhone Duo the trailing inset is wide. Top and leading stay inset because they are the
+        // drawing's origin: moving it would slide the first line of a note under the camera
+        .ignoresSafeArea(.container, edges: [.trailing, .bottom])
+        // Attached after the safe area is ignored, so the panel itself still keeps clear of it.
+        // Being outside the canvas's gesture, its buttons take the tap first, and it never
+        // contributes to the layout of the canvas below it
+        .overlay(alignment: .topTrailing) {
+            controlPanel
+        }
     }
 
     private func canvas(windowSize: CGSize) -> some View {
@@ -87,11 +97,6 @@ struct CanvasView: View {
             presentFingerDrawingNoticeIfNeeded()
         }
         .gesture(tapGesture)
-        // The overlay is attached outside the gesture so its buttons take the tap
-        // first, and it never contributes to the layout of the canvas below it
-        .overlay(alignment: .topTrailing) {
-            controlPanel
-        }
         // Both bars are pinned to a constant: a top safe-area inset that changes
         // with the chrome shifts the drawing inside the PKCanvasView
         .statusBar(hidden: true)
