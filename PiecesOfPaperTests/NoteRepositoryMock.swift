@@ -148,6 +148,17 @@ final class NoteRepositoryMock: NoteRepositoryProtocol {
         }
     }
 
+    @MainActor private(set) var editingUrls: [URL] = []
+    @MainActor
+    func beginEditing(fileUrl: URL) async {
+        editingUrls.append(fileUrl)
+    }
+
+    @MainActor
+    func endEditing(fileUrl: URL) async {
+        editingUrls.removeAll { $0 == fileUrl }
+    }
+
     @MainActor
     func delete(fileUrl: URL) async throws {
         await suspendFileOperationIfNeeded()

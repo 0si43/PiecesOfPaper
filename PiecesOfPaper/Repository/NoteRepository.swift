@@ -25,6 +25,10 @@ protocol NoteRepositoryProtocol: AnyObject {
     @MainActor func setCloudUpdateHandler(_ handler: @escaping @MainActor () -> Void)
     @MainActor func open(fileUrl: URL) async throws -> NoteData
     @MainActor func save(_ entity: NoteEntity, to fileUrl: URL) async throws
+    /// Keeps one document open for the file until endEditing; saves to the same
+    /// URL go through it.
+    @MainActor func beginEditing(fileUrl: URL) async
+    @MainActor func endEditing(fileUrl: URL) async
     // Coordination happens off the main actor inside CoordinatedFileAccess, so
     // these only hop back here to keep callers and the index on one actor.
     @MainActor func delete(fileUrl: URL) async throws
@@ -36,6 +40,12 @@ protocol NoteRepositoryProtocol: AnyObject {
 final class NoteRepository: NoteRepositoryProtocol {
     @MainActor private var cloudMonitor: CloudNoteMonitor?
     @MainActor private var cloudUpdateHandler: (@MainActor () -> Void)?
+    @MainActor private var editingSlots: [URL: EditingSlot] = [:]
+
+    private final class EditingSlot {
+        var document: NoteDocument?
+        var isOpening = false
+    }
 
     @MainActor var isCloudStorageActive: Bool {
         FilePath.isiCloudActive
@@ -171,9 +181,75 @@ final class NoteRepository: NoteRepositoryProtocol {
         // missing parent (fresh container, storage location change) fails the
         // save with no user-visible reason.
         try createDirectoryIfNeeded(at: targetUrl.deletingLastPathComponent())
-        // The transient document lives until the completion handler fires,
-        // which keeps its conflict observer active for the whole save.
+        // While the slot is still opening its document, a transient one writes
+        // instead of making the save wait for the open.
+        guard let slot = editingSlots[fileUrl], !slot.isOpening else {
+            let document = NoteDocument(fileURL: targetUrl, entity: entity)
+            do {
+                try await write(entity, with: document, to: targetUrl)
+            } catch {
+                await close(document)
+                throw error
+            }
+            await close(document)
+            return
+        }
+        let document = await editingDocument(in: slot, entity: entity, at: targetUrl)
+        try await write(entity, with: document, to: targetUrl)
+    }
+
+    @MainActor
+    func beginEditing(fileUrl: URL) async {
+        let slot = EditingSlot()
+        editingSlots[fileUrl] = slot
+        let targetUrl = resolveMigratedUrl(fileUrl)
+        // A blank note has no file until its first save, and open() waits
+        // forever for a missing one; that save creates the document instead.
+        guard FileManager.default.fileExists(atPath: targetUrl.path) else { return }
+        slot.isOpening = true
+        let document = NoteDocument(fileURL: targetUrl)
+        if await document.open() {
+            slot.document = document
+        }
+        slot.isOpening = false
+    }
+
+    @MainActor
+    func endEditing(fileUrl: URL) async {
+        guard let document = editingSlots.removeValue(forKey: fileUrl)?.document else { return }
+        await close(document)
+    }
+
+    // The slot's document is replaced when it closed underneath the canvas or
+    // follows a file that no longer sits at the note's URL.
+    @MainActor
+    private func editingDocument(in slot: EditingSlot, entity: NoteEntity, at targetUrl: URL) async -> NoteDocument {
+        if let document = slot.document {
+            let isAtTarget = document.fileURL.resolvingSymlinksInPath() == targetUrl.resolvingSymlinksInPath()
+            if isAtTarget, !document.documentState.contains(.closed) { return document }
+            await close(document)
+        }
         let document = NoteDocument(fileURL: targetUrl, entity: entity)
+        slot.document = document
+        return document
+    }
+
+    // A saved document is an open one: it stays registered as a file presenter,
+    // holding its drawing and slowing every later coordinated write, until it is
+    // closed. close() on a document that never opened does not call back, yet a
+    // failed creation leaves exactly that document registered.
+    @MainActor
+    private func close(_ document: NoteDocument) async {
+        guard !document.documentState.contains(.closed) else {
+            NSFileCoordinator.removeFilePresenter(document)
+            return
+        }
+        await document.close()
+    }
+
+    @MainActor
+    private func write(_ entity: NoteEntity, with document: NoteDocument, to targetUrl: URL) async throws {
+        document.entity = entity
         let saveOperation: UIDocument.SaveOperation =
             FileManager.default.fileExists(atPath: targetUrl.path) ? .forOverwriting : .forCreating
         let success = await withCheckedContinuation { continuation in
@@ -250,7 +326,14 @@ final class NoteRepository: NoteRepositoryProtocol {
         let entity = NoteEntity(drawing: note.entity.drawing)
         let newDocument = NoteDocument(fileURL: newUrl, entity: entity)
         newDocument.save(to: newUrl, for: .forCreating) { success in
-            completion(success ? NoteData(entity: entity, fileURL: newUrl) : nil)
+            guard success else {
+                NSFileCoordinator.removeFilePresenter(newDocument)
+                completion(nil)
+                return
+            }
+            newDocument.close { _ in
+                completion(NoteData(entity: entity, fileURL: newUrl))
+            }
         }
     }
 }
