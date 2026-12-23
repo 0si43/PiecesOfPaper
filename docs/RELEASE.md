@@ -32,6 +32,10 @@ After approval, the maintainer releases the version in App Store Connect and pub
 
 The version comes from the `version` input and the build number is the highest one in App Store Connect plus one. Both are passed to `xcodebuild` as build settings, so a release needs no version bump commit and the numbers in `project.pbxproj` do not follow the store.
 
+## Xcode version
+
+`release.yml` pins the Xcode it builds with. Raise it together with the one used for checks on a device. The tests in `test.yml` still run on Xcode 26.
+
 ## When it fails
 
 - After the upload: use "Re-run failed jobs". The submission resumes from what is already in place, with the same build

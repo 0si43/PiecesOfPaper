@@ -84,17 +84,18 @@ jobs:
 
   build:
     needs: preflight
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 45
     environment: app-store
     env:
       BUILD: ${{ needs.preflight.outputs.build }}
     steps:
       - uses: actions/checkout@v4
-      - name: Select an Xcode with the iOS 26 SDK
+      # Pinned to the version the app is checked with on a device. The SDK also changes behavior:
+      # an app built with the iOS 26 SDK is letterboxed on iPhone Duo
+      - name: Select Xcode
         run: |
-          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
-          sudo xcode-select -switch "$xcode"
+          sudo xcode-select -switch /Applications/Xcode_27.3.app
           xcodebuild -version
       - name: Archive
         run: |
