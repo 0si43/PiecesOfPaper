@@ -44,6 +44,10 @@ struct PKCanvasViewWrapper: UIViewRepresentable {
 
     func makeUIView(context: Context) -> PKCanvasView {
         canvasView.maximumZoomScale = 8.0
+        // The canvas runs under the trailing safe area. The default drops that inset while the
+        // content is narrower than the view, so a reopened note could not scroll ink out from
+        // under the iPhone Duo camera
+        canvasView.contentInsetAdjustmentBehavior = .always
         #if targetEnvironment(simulator)
         // The Simulator has no Apple Pencil; allow mouse (finger) input so drawing is testable
         canvasView.drawingPolicy = .anyInput
