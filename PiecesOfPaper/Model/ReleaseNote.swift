@@ -15,6 +15,25 @@ extension ReleaseNote {
     /// Newest first — the page renders this order, and `latest` drives the unread badge.
     static let all: [ReleaseNote] = [
         ReleaseNote(
+            version: "4.0.2",
+            date: date(year: 2026, month: 12, day: 24),
+            highlights: [
+                """
+                With autosave on, your latest strokes are saved when the iPad locks or you switch \
+                apps, and saving no longer slows down as you draw
+                """,
+                "On iPadOS 27, the lasso keeps its selection and no longer brings up the keyboard",
+                "On iPhone Duo, strokes are no longer cut off near the right and bottom edges"
+            ]
+        ),
+        ReleaseNote(
+            version: "4.0.1",
+            date: date(year: 2026, month: 9, day: 11),
+            highlights: [
+                "Notes can be moved to Trash again on devices where it failed with an error"
+            ]
+        ),
+        ReleaseNote(
             version: "4.0.0",
             date: date(year: 2026, month: 7, day: 27),
             highlights: [
