@@ -35,6 +35,9 @@ final class NoteStore {
     }
     /// The latest open/close of the canvas document, driven by NoteStore+Canvas
     @ObservationIgnored var canvasTransition: Task<Void, Never>?
+    /// Files whose document a canvas owns, from presentation until it has closed.
+    /// Written by NoteStore+Canvas
+    var canvasDocumentUrls: [URL] = []
     private(set) var isHandlingExternalOpen = false
     private(set) var externalOpenTask: Task<Void, Never>?
     private var securityScopedUrl: URL?
@@ -189,6 +192,9 @@ final class NoteStore {
             return await inFlight.value
         }
         let load = Task { [noteRepository] in
+            if let note = await noteOnCanvas(at: entry.fileURL) {
+                return Result<NoteData, Error>.success(note)
+            }
             do {
                 return Result<NoteData, Error>.success(try await noteRepository.open(fileUrl: entry.fileURL))
             } catch {

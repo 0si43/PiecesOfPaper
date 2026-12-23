@@ -6,4 +6,7 @@
     `endEditing` own the open document
   - The 1.5 s debounce is capped at 10 s, since continuous handwriting would otherwise never save
   - A failed creation leaves a `.closed` document registered; only `removeFilePresenter` releases it
+  - The list's thumbnail reopened the note on the canvas after each autosave and could deadlock with
+    the next save, silently stopping all later ones. Notes on a canvas are now never opened a second
+    time; the thumbnail refreshes after the canvas closes
   - The device check listed in the PR is still open

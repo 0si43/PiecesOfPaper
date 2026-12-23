@@ -148,4 +148,39 @@ struct NoteDocumentLifecycleTests {
         #expect(try savedDrawing() == latest)
         #expect(presenterCount == 0)
     }
+
+    // A second document for the file deadlocks against the canvas's save, but only
+    // under some timings, so this counts opens instead of waiting for a hang (issue #336)
+    @Test func loadingTheNoteOnTheCanvas_opensNoSecondDocument() async throws {
+        let note = NoteData(entity: NoteEntity(drawing: PKDrawing()), fileURL: NoteRepositoryMock.TestFile.file1.url)
+        let mock = NoteRepositoryMock(notes: [note])
+        let store = NoteStore(noteRepository: mock,
+                              preferenceRepository: PreferenceRepositoryMock(),
+                              metadataCacheRepository: NoteMetadataCacheRepositoryMock())
+        let entry = NoteIndexEntry(fileURL: note.fileURL, creationDate: nil, contentModificationDate: nil)
+        let drawing = PKDrawing.stub()
+        store.openedNote = note
+        #expect(await store.canvasSession?.save(drawing) == true)
+
+        #expect(await store.loadNote(entry)?.entity.drawing == drawing)
+        #expect(mock.openCallCount == 0)
+
+        store.openedNote = nil
+        #expect(await store.loadNote(entry) != nil)
+        #expect(mock.openCallCount == 1)
+    }
+
+    @Test func loadingWhileTheCanvasCloses_waitsForTheLastSave() async throws {
+        let store = makeStore()
+        store.openedNote = try writeNote()
+        let latest = PKDrawing.stub(points: 7)
+        store.canvasSession?.drawingDidChange(latest)
+        store.openedNote = nil
+        #expect(store.isOnCanvas(fileUrl))
+
+        let entry = NoteIndexEntry(fileURL: fileUrl, creationDate: nil, contentModificationDate: nil)
+        #expect(await store.loadNote(entry)?.entity.drawing == latest)
+        #expect(!store.isOnCanvas(fileUrl))
+        #expect(presenterCount == 0)
+    }
 }

@@ -20,6 +20,15 @@ struct NoteThumbnailView: View {
         ThumbnailCache.key(for: entry, style: interfaceStyle)
     }
 
+    private struct RenderTrigger: Equatable {
+        let key: String
+        let isOnCanvas: Bool
+    }
+
+    private var renderTrigger: RenderTrigger {
+        RenderTrigger(key: thumbnailKey, isOnCanvas: noteStore.isOnCanvas(entry.fileURL))
+    }
+
     var body: some View {
         Button(action: openCanvas, label: {
             Group {
@@ -42,7 +51,10 @@ struct NoteThumbnailView: View {
         })
         .accessibilityLabel(Self.accessibilityLabel(updatedDate: entry.updatedDate,
                                                     tagNames: tags.map(\.name)))
-        .task(id: thumbnailKey) {
+        .task(id: renderTrigger) {
+            // Every autosave changes the key of the note being edited, underneath
+            // the canvas; it is rendered once, after the canvas has closed
+            guard !noteStore.isOnCanvas(entry.fileURL) else { return }
             let key = thumbnailKey
             if let cached = ThumbnailCache.shared.cached(key: key),
                noteStore.validMetadata(for: entry) != nil {

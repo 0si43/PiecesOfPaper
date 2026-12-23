@@ -21,12 +21,47 @@ extension NoteStore {
     /// closing one can never close the document the next one just opened.
     func transitionCanvas(from old: CanvasSession?, to new: CanvasSession?) {
         let previous = canvasTransition
-        canvasTransition = runInBackgroundTask(named: "Close note") { [noteRepository] in
+        if let new { canvasDocumentUrls.append(new.note.fileURL) }
+        canvasTransition = runInBackgroundTask(named: "Close note") { [weak self, noteRepository] in
             await old?.flush()
             await previous?.value
-            if let old { await noteRepository.endEditing(fileUrl: old.note.fileURL) }
+            if let old {
+                await noteRepository.endEditing(fileUrl: old.note.fileURL)
+                self?.releaseCanvasDocument(at: old.note.fileURL)
+            }
             if let new { await noteRepository.beginEditing(fileUrl: new.note.fileURL) }
         }
+    }
+
+    private func releaseCanvasDocument(at fileUrl: URL) {
+        guard let index = canvasDocumentUrls.firstIndex(of: fileUrl) else { return }
+        canvasDocumentUrls.remove(at: index)
+    }
+
+    /// Whether a canvas still owns the file's document. Opening a second one next
+    /// to it can deadlock: its coordinated read and the canvas's coordinated write
+    /// wait for each other, and every later save queues up behind them (issue #336).
+    func isOnCanvas(_ fileUrl: URL) -> Bool {
+        // Symlinks are resolved because a URL handed over by the Files app can
+        // spell the path of a listed note differently
+        canvasDocumentUrls.contains {
+            $0.lastPathComponent == fileUrl.lastPathComponent
+                && $0.resolvingSymlinksInPath() == fileUrl.resolvingSymlinksInPath()
+        }
+    }
+
+    /// The note as last saved from the canvas showing it, so callers need no second
+    /// document. While a canvas is closing, waits for its document to be gone; nil
+    /// means the file is free to open.
+    func noteOnCanvas(at fileUrl: URL) async -> NoteData? {
+        while isOnCanvas(fileUrl) {
+            if var note = openedNote, note.fileURL.resolvingSymlinksInPath() == fileUrl.resolvingSymlinksInPath() {
+                note.entity.tagIds = currentTagIds(for: note)
+                return note
+            }
+            await canvasTransition?.value
+        }
+        return nil
     }
 
     /// For scenePhase .inactive/.background, where the autosave debounce may
