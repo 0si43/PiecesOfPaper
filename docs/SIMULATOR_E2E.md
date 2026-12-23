@@ -6,6 +6,14 @@ that cannot click the Simulator window. Verified 2026-07-19: drawing via `idb ui
 persistence via autosave, and stroke-level assertions via `idb ui describe-all` all work.
 The one gap is the UI-visibility toggle (see Limitations).
 
+## How the Simulator build behaves
+
+- Drawing: on device the canvas leaves `drawingPolicy` at `.default`, so a finger draws only while the tool picker is visible and the system "Only Draw with Apple Pencil" setting is off (issue #271). `PKCanvasViewWrapper` overrides it to `.anyInput` under `#if targetEnvironment(simulator)`, so mouse drags draw strokes in the Simulator whatever that setting says. This covers the draw → `canvasViewDrawingDidChange` → autosave → thumbnail flow; renderer-state issues still require a device (see Verification in [CLAUDE.md](../CLAUDE.md)).
+- The canvas launches with its chrome visible: a floating control panel (Note Information / Share / Done) in the top-right corner and the tool picker. Both bars stay hidden at all times, so the panel is the only chrome on screen and `idb ui tap` can reach Done directly.
+- Hiding the chrome (paper-only mode) in the Simulator is a **two-finger tap = Option+click** (Simulator-only gesture); a second one brings it back. Single taps start strokes under `.anyInput` and never reach the `TapGesture` that toggles the UI. On device the same holds whenever a finger draws, so paper-only mode is only offered while "Only Draw with Apple Pencil" is on — `CanvasView.tapGesture` refuses to enter it otherwise. The Simulator's two-finger tap goes through `onToggleUI`, which bypasses that guard, so the mode stays inspectable there.
+- iCloud: run day-to-day Simulator checks with iCloud disabled in the app's settings — `FilePath.savingUrl` falls back to the local Documents directory and all save/load/archive paths work without an iCloud account. For real sync, sign into an Apple ID in the Simulator and use Features > Trigger iCloud Sync (unreliable; smoke checks only).
+- Unit tests build non-empty drawings with `PKDrawing.stub()` (`PiecesOfPaperTests/PKDrawing+Stub.swift`); constructing `PKDrawing` needs no Pencil input.
+
 ## Setup
 
 Two components. The companion is a one-time install; the client needs a Python <= 3.11
@@ -38,8 +46,8 @@ xcrun simctl spawn $UDID defaults write Individual.LikeAPaper iCloud_disabled -b
 xcrun simctl launch $UDID Individual.LikeAPaper
 ```
 
-The app launches straight into a fullscreen canvas (see "Simulator testing" in
-[CLAUDE.md](../CLAUDE.md)); drawing works immediately because Simulator builds override
+The app launches straight into a fullscreen canvas (see "How the Simulator build
+behaves" above); drawing works immediately because Simulator builds override
 `drawingPolicy` to `.anyInput`, independently of the system "Only Draw with Apple Pencil"
 setting that governs it on device. The canvas chrome is visible from launch — a floating
 panel with Note Information, Share and Done in the top-right corner — so those three
@@ -248,5 +256,5 @@ way, with no gesture injection.
 
 - [idb documentation](https://fbidb.io/docs/overview/) / [facebook/idb](https://github.com/facebook/idb)
 - Python compatibility: [facebook/idb#896](https://github.com/facebook/idb/issues/896)
-- App-side Simulator behavior: [CLAUDE.md](../CLAUDE.md) "Simulator testing",
+- App-side Simulator behavior: "How the Simulator build behaves" above,
   `PiecesOfPaper/View/Canvas/PKCanvasViewWrapper.swift`, `PiecesOfPaper/Model/FilePath.swift`
