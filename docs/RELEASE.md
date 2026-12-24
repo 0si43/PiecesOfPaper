@@ -33,7 +33,9 @@ After approval, the maintainer releases the version in App Store Connect and pub
 
 ## Version numbers
 
-The version comes from the `version` input and the build number is the highest one in App Store Connect plus one. Both are passed to `xcodebuild` as build settings, so a release needs no version bump commit and the numbers in `project.pbxproj` do not follow the store.
+The version comes from the `version` input and the build number is the highest one in App Store Connect plus one. Both are passed to `xcodebuild` as build settings, so a release needs no version bump commit.
+
+The `0.0.0 (1)` in `project.pbxproj` is a deliberate placeholder: the repository does not track the version, and a build that shows `0.0.0` was not made by the release workflow. Do not update it for a release.
 
 ## Xcode version
 
