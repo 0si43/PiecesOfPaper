@@ -185,7 +185,10 @@ jobs:
       - name: Post the result to Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          # Success is spelled out: a job dropped for lack of a runner is shown as cancelled, but
+          # matched neither 'failure' nor 'cancelled' here
+          SUCCEEDED: ${{ needs.build.result == 'success' && (inputs.stage == 'build' || needs.submit.result == 'success') }}
+          RESULTS: ${{ join(needs.*.result, ', ') }}
           STAGE: ${{ inputs.stage }}
           BUILD: ${{ needs.preflight.outputs.build }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -194,7 +197,8 @@ jobs:
             echo "DISCORD_WEBHOOK_URL is not set; skipping"
             exit 0
           fi
-          if [ "$FAILED" = true ]; then result="failed"; else result="finished"; fi
+          echo "preflight, build, submit: $RESULTS"
+          if [ "$SUCCEEDED" = true ]; then result="finished"; else result="failed"; fi
           jq -n --arg text "**Pieces of Paper $VERSION (${BUILD:-no build})**: $STAGE $result"$'\n'"$RUN_URL" \
             '{content: $text, allowed_mentions: {parse: []}}' \
             | curl -sS --fail -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL"
