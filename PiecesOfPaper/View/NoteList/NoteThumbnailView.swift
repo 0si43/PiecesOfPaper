@@ -79,8 +79,10 @@ struct NoteThumbnailView: View {
         let date = updatedDate.formatted(
             Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)
         )
-        guard !tagNames.isEmpty else { return "Note, \(date)" }
-        return "Note, \(date), tags: \(tagNames.joined(separator: ", "))"
+        guard !tagNames.isEmpty else { return String(localized: "Note, \(date)") }
+        // .narrow has no "and": it only picks the language's separator
+        let tags = tagNames.formatted(.list(type: .and, width: .narrow).locale(locale))
+        return String(localized: "Note, \(date), tags: \(tags)")
     }
 
     // Open-then-present: CanvasView reads the drawing synchronously in

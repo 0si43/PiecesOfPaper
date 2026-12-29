@@ -102,6 +102,6 @@ enum NoteDocumentError: LocalizedError {
     case invalidContents
 
     var errorDescription: String? {
-        "The note file is not in a readable format."
+        String(localized: "The note file is not in a readable format.")
     }
 }

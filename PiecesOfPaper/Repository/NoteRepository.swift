@@ -349,21 +349,21 @@ enum NoteRepositoryError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .fileOpenFailed(let path):
-            "Failed to open the file at \(path)."
+            String(localized: "Failed to open the file at \(path).")
         case .fileNotDownloaded(let path):
-            "The note at \(path) has not finished downloading from iCloud."
+            String(localized: "The note at \(path) has not finished downloading from iCloud.")
         case .fileNotFound(let path):
-            "No file exists at \(path)."
+            String(localized: "No file exists at \(path).")
         case let .saveFailed(path, underlying):
             if let underlying {
-                "Failed to write \(path): \(underlying.localizedDescription)"
+                String(localized: "Failed to write \(path): \(underlying.localizedDescription)")
             } else {
-                "Failed to write \(path)."
+                String(localized: "Failed to write \(path).")
             }
         case .saveVerificationFailed(let path):
-            "The save finished, but no data exists at \(path)."
+            String(localized: "The save finished, but no data exists at \(path).")
         case .directoryNotAvailable:
-            "The directory is not available."
+            String(localized: "The directory is not available.")
         }
     }
 }

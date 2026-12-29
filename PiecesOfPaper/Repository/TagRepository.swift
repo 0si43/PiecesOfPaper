@@ -153,7 +153,7 @@ enum TagRepositoryError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .tagListNotDownloaded:
-            "The tag list has not been downloaded from iCloud yet."
+            String(localized: "The tag list has not been downloaded from iCloud yet.")
         }
     }
 }

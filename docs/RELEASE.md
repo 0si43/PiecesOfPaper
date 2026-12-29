@@ -7,6 +7,7 @@ It checks out the latest `main` apart from any working copy, runs the tests, sig
 ## What this repository has to provide
 
 - **An entry for the version at the top of `PiecesOfPaper/Model/ReleaseNote.swift`** (the in-app What's New page). The release stops without it. It is app code, so it goes through a pull request
+- **A Japanese translation of that entry in `PiecesOfPaper/Localizable.xcstrings`**. Nothing checks for it: an untranslated highlight shows up in English on a Japanese device
 - **`ITSAppUsesNonExemptEncryption` in `Info.plist`**, which answers the export compliance question
 
 ## Version numbers

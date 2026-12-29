@@ -93,14 +93,7 @@ struct NoteListScreen: View {
                         or use device storage.
                         """)
                 case .archiveAll:
-                    // Named after the destination the button offers, not after
-                    // the archive the directory is called in code
-                    let destination = isTargetDirectoryArchived ? "Inbox" : "Trash"
-                    // The whole index moves, filter or no filter, and "all"
-                    // keeps the number from reading as the visible subset
-                    let count = noteStore.entryCount(for: directory)
-                    let subject = count == 1 ? "1 note" : "all \(count) notes"
-                    return Text("Are you sure you want to move \(subject) to \(destination)?")
+                    return archiveAllMessage
                 case .localFallback:
                     return Text("""
                         iCloud is no longer available, so your notes are now shown from device storage. \
@@ -218,6 +211,21 @@ struct NoteListScreen: View {
             }
         } label: {
             Text("Use device storage")
+        }
+    }
+
+    // Whole sentences rather than one assembled from parts, whose order and
+    // plural forms differ by language. Named after the destination the button
+    // offers, not after the archive the directory is called in code.
+    // The whole index moves, filter or no filter, and "all" keeps the number
+    // from reading as the visible subset
+    private var archiveAllMessage: Text {
+        let count = noteStore.entryCount(for: directory)
+        return switch (isTargetDirectoryArchived, count) {
+        case (true, 1): Text("Are you sure you want to move 1 note to Inbox?")
+        case (true, _): Text("Are you sure you want to move all \(count) notes to Inbox?")
+        case (false, 1): Text("Are you sure you want to move 1 note to Trash?")
+        case (false, _): Text("Are you sure you want to move all \(count) notes to Trash?")
         }
     }
 
