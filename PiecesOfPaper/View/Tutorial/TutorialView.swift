@@ -32,8 +32,8 @@ struct TutorialView: View {
             ready, so you can immediately start writing with your Apple Pencil
             """)
             Bullet("""
-            You can also draw with your finger: turn off Only Draw with Apple Pencil, either from \
-            the drawing tools' menu or in the iOS Settings app under Apple Pencil
+            You can also draw with your finger: turn on Draw with Finger in the drawing tools' menu, \
+            or turn off Only Draw with Apple Pencil in the iOS Settings app under Apple Pencil
             """)
             Bullet("""
             While Only Draw with Apple Pencil is on, tapping the screen with your finger hides the \

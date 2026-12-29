@@ -15,7 +15,7 @@ struct NoteInformationView: View {
             #if DEBUG
             GridRow {
                 label("🛠ID")
-                Text("🛠" + note.entity.id.uuidString)
+                Text(verbatim: "🛠" + note.entity.id.uuidString)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }

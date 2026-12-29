@@ -20,7 +20,7 @@ final class NoteShareItemSource: NSObject, UIActivityItemSource {
         let date = updatedDate.formatted(
             Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)
         )
-        return "Note, \(date)"
+        return String(localized: "Note, \(date)")
     }
 
     func activityViewControllerPlaceholderItem(_ activityViewController: UIActivityViewController) -> Any {

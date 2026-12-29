@@ -4,13 +4,13 @@ import SwiftUI
 /// it is handed into @State, so the draft starts fresh on every presentation
 /// and the id the caller passed in survives the edit.
 struct TagEditorView: View {
-    private(set) var title: String
+    private(set) var title: LocalizedStringKey
     private(set) var onSave: (TagEntity) -> Void
     @State private var draft: TagEntity
     @State private var color: Color
     @Environment(\.dismiss) private var dismiss
 
-    init(title: String, tag: TagEntity, onSave: @escaping (TagEntity) -> Void) {
+    init(title: LocalizedStringKey, tag: TagEntity, onSave: @escaping (TagEntity) -> Void) {
         self.title = title
         self.onSave = onSave
         _draft = State(initialValue: tag)

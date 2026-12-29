@@ -15,7 +15,7 @@ struct RootSplitView: View {
         case tutorial
         case setting
 
-        var label: String {
+        var label: LocalizedStringKey {
             switch self {
             case .inbox: "Inbox"
             case .trash: "Trash"

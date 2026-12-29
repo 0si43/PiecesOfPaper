@@ -11,8 +11,8 @@ struct ListOrder: Codable {
 
         var label: String {
             switch self {
-            case .createdDate: "Created Date"
-            case .updatedDate: "Updated Date"
+            case .createdDate: String(localized: "Created Date")
+            case .updatedDate: String(localized: "Updated Date")
             }
         }
     }
@@ -25,8 +25,8 @@ struct ListOrder: Codable {
 
         var label: String {
             switch self {
-            case .ascending: "Ascending"
-            case .descending: "Descending"
+            case .ascending: String(localized: "Ascending")
+            case .descending: String(localized: "Descending")
             }
         }
     }

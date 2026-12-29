@@ -122,7 +122,7 @@ struct CanvasView: View {
             Tapping the screen to hide the controls works only while a finger cannot draw. To use it:
 
             1. Tap ••• in the drawing tools
-            2. Turn on Only Draw with Apple Pencil
+            2. Turn off Draw with Finger
             """)
         }
     }

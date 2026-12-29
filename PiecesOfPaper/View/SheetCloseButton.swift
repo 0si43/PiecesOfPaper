@@ -25,7 +25,7 @@ struct SheetCloseButton: View {
 
 #Preview {
     NavigationStack {
-        Text("Sheet body")
+        Text(verbatim: "Sheet body")
             .navigationTitle("Tags")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

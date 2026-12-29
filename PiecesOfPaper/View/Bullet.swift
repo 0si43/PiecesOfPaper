@@ -9,7 +9,7 @@ struct Bullet: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("•")
+            Text(verbatim: "•")
                 .foregroundStyle(.secondary)
             Text(text)
                 .fixedSize(horizontal: false, vertical: true)

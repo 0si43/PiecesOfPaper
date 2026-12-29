@@ -23,7 +23,7 @@ struct AddTagFooter: View {
         // draft here let a cancelled or already saved tag reappear the next time
         .sheet(isPresented: $isTapped) {
             TagEditorView(title: "New Tag",
-                          tag: TagEntity(name: "🏷Tag", color: CodableUIColor(uiColor: .systemBlue)),
+                          tag: TagEntity(name: String(localized: "🏷Tag"), color: CodableUIColor(uiColor: .systemBlue)),
                           onSave: onSave)
         }
     }

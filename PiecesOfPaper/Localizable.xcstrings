@@ -1,0 +1,1454 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "🏷Tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🏷タグ"
+          }
+        }
+      }
+    },
+    "🛠ID" : {
+      "shouldTranslate" : false
+    },
+    "A bug in this app ruined my notes! I worked hard on those notes and now they're gone! This is terrible!" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリの不具合でノートが台無しになりました！一生懸命書いたノートが消えてしまいました！ひどすぎます！"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリについて"
+          }
+        }
+      }
+    },
+    "Add a tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグを追加"
+          }
+        }
+      }
+    },
+    "Add Tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグを追加"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外観モード"
+          }
+        }
+      }
+    },
+    "Are you sure you want to move 1 note to Inbox?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1件のノートをインボックスに移動しますか？"
+          }
+        }
+      }
+    },
+    "Are you sure you want to move 1 note to Trash?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1件のノートをゴミ箱に移動しますか？"
+          }
+        }
+      }
+    },
+    "Are you sure you want to move all %lld notes to Inbox?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のノートをすべてインボックスに移動しますか？"
+          }
+        }
+      }
+    },
+    "Are you sure you want to move all %lld notes to Trash?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のノートをすべてゴミ箱に移動しますか？"
+          }
+        }
+      }
+    },
+    "Ascending" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昇順"
+          }
+        }
+      }
+    },
+    "Auto Save" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動保存"
+          }
+        }
+      }
+    },
+    "Basics" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基本"
+          }
+        }
+      }
+    },
+    "By default, this app uses your iCloud storage. This enables data synchronization across devices" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初期設定では、保存先にiCloudを使います。複数のデバイスでデータを同期できます"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "Created Date" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作成日"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダーク"
+          }
+        }
+      }
+    },
+    "Data Management" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データの管理"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
+          }
+        }
+      }
+    },
+    "Descending" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降順"
+          }
+        }
+      }
+    },
+    "Developer Site" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開発者のサイト"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "破棄"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
+          }
+        }
+      }
+    },
+    "Drawing with your finger" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指で描く場合"
+          }
+        }
+      }
+    },
+    "Duplicate" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製"
+          }
+        }
+      }
+    },
+    "Edit Tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグを編集"
+          }
+        }
+      }
+    },
+    "Enable iCloud" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudを使用"
+          }
+        }
+      }
+    },
+    "Failed to delete the note." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを削除できませんでした。"
+          }
+        }
+      }
+    },
+    "Failed to download %lld notes from iCloud. Check your network connection and try again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のノートをiCloudからダウンロードできませんでした。ネットワーク接続を確認して、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "Failed to download the note from iCloud. Check your network connection and try again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートをiCloudからダウンロードできませんでした。ネットワーク接続を確認して、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "Failed to load %lld notes. The files may be corrupted." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のノートを読み込めませんでした。ファイルが破損している可能性があります。"
+          }
+        }
+      }
+    },
+    "Failed to load the note. The file may be corrupted." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを読み込めませんでした。ファイルが破損している可能性があります。"
+          }
+        }
+      }
+    },
+    "Failed to move %lld notes. They remain in place." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のノートを移動できませんでした。元の場所に残っています。"
+          }
+        }
+      }
+    },
+    "Failed to move the note." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを移動できませんでした。"
+          }
+        }
+      }
+    },
+    "Failed to move the note. It remains in place." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを移動できませんでした。元の場所に残っています。"
+          }
+        }
+      }
+    },
+    "Failed to open the file at %@." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のファイルを開けませんでした。"
+          }
+        }
+      }
+    },
+    "Failed to save the note" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを保存できませんでした"
+          }
+        }
+      }
+    },
+    "Failed to save the note." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートを保存できませんでした。"
+          }
+        }
+      }
+    },
+    "Failed to write %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Failed to write %1$@: %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@に書き込めませんでした: %2$@"
+          }
+        }
+      }
+    },
+    "Failed to write %@." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に書き込めませんでした。"
+          }
+        }
+      }
+    },
+    "FAQ" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よくある質問"
+          }
+        }
+      }
+    },
+    "File Name" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル名"
+          }
+        }
+      }
+    },
+    "Filter By" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絞り込み"
+          }
+        }
+      }
+    },
+    "Folders" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ"
+          }
+        }
+      }
+    },
+    "GitHub Repository" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubリポジトリ"
+          }
+        }
+      }
+    },
+    "iCloud Drive appears to be disabled for this app. Allow this app in Settings > Apple Account > iCloud > iCloud Drive, or use device storage." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリのiCloud Driveがオフになっているようです。「設定」>「Apple Account」>「iCloud」>「iCloud Drive」でこのアプリを許可するか、デバイス内に保存してください。"
+          }
+        }
+      }
+    },
+    "iCloud is enabled for this app, but this device is not signed in to iCloud. Sign in from Settings, or use device storage." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリはiCloudを使う設定ですが、このデバイスはiCloudにサインインしていません。「設定」からサインインするか、デバイス内に保存してください。"
+          }
+        }
+      }
+    },
+    "iCloud is no longer available, so your notes are now shown from device storage. Notes saved in iCloud will reappear when iCloud is available again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudを利用できなくなったため、デバイス内のノートを表示しています。iCloudに保存したノートは、iCloudが再び利用できるようになると表示されます。"
+          }
+        }
+      }
+    },
+    "iCloud is on, but iCloud Drive is not available for this app. Notes are stored on this device only." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudはオンですが、このアプリではiCloud Driveを利用できません。ノートはこのデバイスにのみ保存されます。"
+          }
+        }
+      }
+    },
+    "iCloud is on, but this device is not signed in to iCloud. Notes are stored on this device only." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudはオンですが、このデバイスはiCloudにサインインしていません。ノートはこのデバイスにのみ保存されます。"
+          }
+        }
+      }
+    },
+    "iCloud unavailable. Notes are stored on this device." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudを利用できません。ノートはこのデバイスに保存されます。"
+          }
+        }
+      }
+    },
+    "If synchronization issues occur during device migration or iCloud setting changes, manually manage storage and select the appropriate file" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機種変更やiCloudの設定変更で同期に問題が起きた場合は、保存先のファイルを直接確認し、正しいほうのファイルを選んでください"
+          }
+        }
+      }
+    },
+    "Inbox" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インボックス"
+          }
+        }
+      }
+    },
+    "Infinite Canvas" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無限キャンバス"
+          }
+        }
+      }
+    },
+    "Infinite Scroll" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無限スクロール"
+          }
+        }
+      }
+    },
+    "Is this app free?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリは無料ですか？"
+          }
+        }
+      }
+    },
+    "It's designed to work like Gmail's archive (which you may not use, or may even dislike): moving a note to Trash takes it out of the Inbox but keeps it" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gmailのアーカイブに近い仕組みです（使っていない方や、苦手な方もいるかもしれません）。ゴミ箱に移動したノートは、インボックスから消えますが、ファイルは残ります"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライト"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所"
+          }
+        }
+      }
+    },
+    "Manage raw data\n(opens the Files app)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを直接管理\n（「ファイル」アプリが開きます）"
+          }
+        }
+      }
+    },
+    "More Actions" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他の操作"
+          }
+        }
+      }
+    },
+    "Move all to Inbox" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてインボックスに移動"
+          }
+        }
+      }
+    },
+    "Move all to Trash" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてゴミ箱に移動"
+          }
+        }
+      }
+    },
+    "Move to Inbox" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インボックスに移動"
+          }
+        }
+      }
+    },
+    "Move to Trash" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に移動"
+          }
+        }
+      }
+    },
+    "Moving a note to Trash doesn't delete the actual file — additional steps are required for permanent deletion" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に移動しても、ファイル自体は削除されません。完全に削除するには、さらに操作が必要です"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新着"
+          }
+        }
+      }
+    },
+    "New Note" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新規ノート"
+          }
+        }
+      }
+    },
+    "New Tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新規タグ"
+          }
+        }
+      }
+    },
+    "No file exists at %@." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@にファイルがありません。"
+          }
+        }
+      }
+    },
+    "No Notes" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートがありません"
+          }
+        }
+      }
+    },
+    "No tags" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグなし"
+          }
+        }
+      }
+    },
+    "Note Information" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートの情報"
+          }
+        }
+      }
+    },
+    "Note, %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノート、%@"
+          }
+        }
+      }
+    },
+    "Note, %@, tags: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Note, %1$@, tags: %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノート、%1$@、タグ: %2$@"
+          }
+        }
+      }
+    },
+    "Notes can be moved to Trash again on devices where it failed with an error" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のデバイスで、ノートをゴミ箱に移動しようとするとエラーになる問題を修正しました"
+          }
+        }
+      }
+    },
+    "Notes you no longer want in the Inbox go to Trash" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インボックスに置いておく必要がなくなったノートは、ゴミ箱に移動できます"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On iPadOS 27, the lasso keeps its selection and no longer brings up the keyboard" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPadOS 27で、投げ縄ツールの選択が解除されたり、キーボードが表示されたりする問題を修正しました"
+          }
+        }
+      }
+    },
+    "On iPhone Duo, strokes are no longer cut off near the right and bottom edges" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone Duoで、画面の右端と下端の近くで線が途切れる問題を修正しました"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を開く"
+          }
+        }
+      }
+    },
+    "Outside the app's folders" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリのフォルダの外"
+          }
+        }
+      }
+    },
+    "Pieces of Paper" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieces of Paper"
+          }
+        }
+      }
+    },
+    "Pieces of Paper is designed specifically for iPad and Apple Pencil" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieces of Paperは、iPadとApple Pencilのために作られたアプリです"
+          }
+        }
+      }
+    },
+    "Please open an issue in the [GitHub repository](https://github.com/0si43/PiecesOfPaper). However, I cannot promise to fix every issue (this is a free app!). If you're a developer, I'd be delighted to receive your pull requests!😁" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[GitHubリポジトリ](https://github.com/0si43/PiecesOfPaper)でIssueを作成してください。ただし、すべての問題を修正するとはお約束できません（無料のアプリなので！）。開発者の方は、プルリクエストを送っていただけるととてもうれしいです！😁"
+          }
+        }
+      }
+    },
+    "Preferences" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "環境設定"
+          }
+        }
+      }
+    },
+    "Pull down to refresh." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下に引っ張ると更新します。"
+          }
+        }
+      }
+    },
+    "Quick Tutorial" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイックチュートリアル"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再読み込み"
+          }
+        }
+      }
+    },
+    "Reorder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並べ替えと絞り込み"
+          }
+        }
+      }
+    },
+    "Requires iPadOS 18" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPadOS 18以降が必要になりました"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        }
+      }
+    },
+    "Save changes?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を保存しますか？"
+          }
+        }
+      }
+    },
+    "Select a tag to add" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加するタグを選択"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有"
+          }
+        }
+      }
+    },
+    "Sorry for the inconvenience. Please note that Pieces of Paper is developed by an individual developer and offered as a free app.\n\nWhile I'm confident in the app's usability, I cannot guarantee 100% stability. For important documents, I cannot take responsibility for any data loss. I recommend regularly exporting your work as image files or using a more reliable app for critical documents." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご不便をおかけして申し訳ありません。Pieces of Paperは、個人の開発者が無料で提供しているアプリです。ご了承ください。\n\n使い勝手には自信がありますが、100%の安定性は保証できません。大切な書類のデータが失われても、責任を負うことはできません。定期的に画像として書き出しておくか、重要な書類にはより信頼性の高いアプリを使うことをおすすめします。"
+          }
+        }
+      }
+    },
+    "Sort & Filter" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並べ替えと絞り込み"
+          }
+        }
+      }
+    },
+    "Sort By" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並べ替えの基準"
+          }
+        }
+      }
+    },
+    "Sort Order" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "並び順"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム"
+          }
+        }
+      }
+    },
+    "Tag" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグ"
+          }
+        }
+      }
+    },
+    "Tag Color" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグの色"
+          }
+        }
+      }
+    },
+    "Tag List" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグ一覧"
+          }
+        }
+      }
+    },
+    "Tag list files are stored in iCloud or local storage" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグ一覧のファイルは、iCloudまたはデバイス内に保存されます"
+          }
+        }
+      }
+    },
+    "Tag Name" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグの名前"
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグ"
+          }
+        }
+      }
+    },
+    "Tags can be renamed and edited" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグの名前や色を編集できるようになりました"
+          }
+        }
+      }
+    },
+    "Tapping the screen to hide the controls works only while a finger cannot draw. To use it:\n\n1. Tap ••• in the drawing tools\n2. Turn off Draw with Finger" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面をタップして操作パネルを隠せるのは、指で描けない設定のときだけです。使うには:\n\n1. 描画ツールの•••をタップ\n2. 「指で描画」をオフにする"
+          }
+        }
+      }
+    },
+    "The app includes a tag feature" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートにタグを付けられます"
+          }
+        }
+      }
+    },
+    "The app saves automatically, which you can turn off in Settings > Auto Save" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートは自動で保存されます。「設定」>「自動保存」でオフにできます"
+          }
+        }
+      }
+    },
+    "The canvas controls moved into a floating panel, tapping the paper hides them for a plain sheet, the share sheet opens from the panel, and Settings has a Light/Dark appearance option" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンバスの操作ボタンをフローティングパネルにまとめました。紙をタップするとパネルが隠れて、まっさらな紙になります。共有もパネルから行えます。「設定」で外観モード（ライト/ダーク）を選べるようになりました"
+          }
+        }
+      }
+    },
+    "The directory is not available." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを利用できません。"
+          }
+        }
+      }
+    },
+    "The Done button, in the floating panel in the top right, closes the window" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右上のフローティングパネルにある「完了」ボタンで、ノートを閉じます"
+          }
+        }
+      }
+    },
+    "The infinite canvas is on by default" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無限キャンバスは、初期設定でオンになっています"
+          }
+        }
+      }
+    },
+    "The iOS app exists but offers limited practical value" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneでも使えますが、あまり実用的ではありません"
+          }
+        }
+      }
+    },
+    "The note at %@ has not finished downloading from iCloud." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のノートは、iCloudからのダウンロードが完了していません。"
+          }
+        }
+      }
+    },
+    "The note file is not in a readable format." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートのファイルを読み取れない形式です。"
+          }
+        }
+      }
+    },
+    "The note list loads faster" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノート一覧の読み込みが速くなりました"
+          }
+        }
+      }
+    },
+    "The path is Library/taglist.json" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存場所はLibrary/taglist.jsonです"
+          }
+        }
+      }
+    },
+    "The save finished, but no data exists at %@." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存は完了しましたが、%@にデータがありません。"
+          }
+        }
+      }
+    },
+    "The tag list has not been downloaded from iCloud yet." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグ一覧がiCloudからまだダウンロードされていません。"
+          }
+        }
+      }
+    },
+    "Toggle this feature on or off in Settings > Infinite Scroll" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「設定」>「無限スクロール」でオン/オフを切り替えられます"
+          }
+        }
+      }
+    },
+    "Trash" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱"
+          }
+        }
+      }
+    },
+    "Tutorial" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チュートリアル"
+          }
+        }
+      }
+    },
+    "Unknown page" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明なページ"
+          }
+        }
+      }
+    },
+    "Update Pieces of Paper on every device you use. A device still running 3.3.0 shows an empty note list until it is updated, and its notes come back once it is" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お使いのすべてのデバイスでPieces of Paperをアップデートしてください。3.3.0のままのデバイスでは、アップデートするまでノート一覧が空になります。アップデートすると、ノートは再び表示されます"
+          }
+        }
+      }
+    },
+    "Updated Date" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新日"
+          }
+        }
+      }
+    },
+    "Use device storage" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイス内に保存"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン %@"
+          }
+        }
+      }
+    },
+    "What's New" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能"
+          }
+        }
+      }
+    },
+    "When you launch the app, a blank white canvas fills the screen with the drawing tools ready, so you can immediately start writing with your Apple Pencil" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリを起動すると、真っ白なキャンバスが画面いっぱいに表示されます。描画ツールも出ているので、Apple Pencilですぐに書き始められます"
+          }
+        }
+      }
+    },
+    "Where should I report bugs?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不具合はどこに報告すればよいですか？"
+          }
+        }
+      }
+    },
+    "While Only Draw with Apple Pencil is on, tapping the screen with your finger hides the controls for a plain sheet of paper, and tapping again brings them back" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Apple Pencilのみで描画」がオンのときは、画面を指でタップすると操作パネルが隠れて、まっさらな紙になります。もう一度タップすると元に戻ります"
+          }
+        }
+      }
+    },
+    "With autosave on, your latest strokes are saved when the iPad locks or you switch apps, and saving no longer slows down as you draw" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動保存がオンのとき、iPadがロックされたりアプリを切り替えたりしても、直前に書いた線まで保存されるようになりました。また、書き進めるにつれて保存が遅くなる問題を修正しました"
+          }
+        }
+      }
+    },
+    "Write something in the bottom-right corner of your note to expand the canvas" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートの右下の端に何か書くと、キャンバスが広がります"
+          }
+        }
+      }
+    },
+    "Yes, it's **free**. In fact, all the source code is [publicly available](https://github.com/0si43/PiecesOfPaper)." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい、**無料**です。ソースコードもすべて[公開しています](https://github.com/0si43/PiecesOfPaper)。"
+          }
+        }
+      }
+    },
+    "You can add/edit/remove tags via Tag List" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タグの追加・編集・削除は「タグ一覧」で行えます"
+          }
+        }
+      }
+    },
+    "You can also draw with your finger: turn on Draw with Finger in the drawing tools' menu, or turn off Only Draw with Apple Pencil in the iOS Settings app under Apple Pencil" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指でも描けます。描画ツールのメニューで「指で描画」をオンにするか、「設定」アプリの「Apple Pencil」で「Apple Pencilのみで描画」をオフにしてください"
+          }
+        }
+      }
+    },
+    "You can also use local storage without iCloud. Turn it off in Settings > Enable iCloud" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudを使わず、デバイス内に保存することもできます。「設定」>「iCloudを使用」をオフにしてください"
+          }
+        }
+      }
+    },
+    "Your latest changes may not be persisted.\n%@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新の変更が保存されていない可能性があります。\n%@"
+          }
+        }
+      }
+    },
+    "Your notes are files now. They show up in the Files app as drawing thumbnails, preview with the space bar, and open straight into Pieces of Paper to edit in place" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートがファイルになりました。「ファイル」アプリに手書きのサムネイル付きで表示され、スペースキーでプレビューできます。開くとPieces of Paperでそのまま編集できます"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

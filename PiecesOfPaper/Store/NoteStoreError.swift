@@ -10,25 +10,30 @@ enum NoteStoreError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
+        case .openFailed(count: 1):
+            String(localized: "Failed to load the note. The file may be corrupted.")
         case .openFailed(let count):
-            count == 1
-                ? "Failed to load the note. The file may be corrupted."
-                : "Failed to load \(count) notes. The files may be corrupted."
+            String(localized: "Failed to load \(count) notes. The files may be corrupted.")
+        case .downloadFailed(count: 1):
+            String(localized: """
+                Failed to download the note from iCloud. \
+                Check your network connection and try again.
+                """)
         case .downloadFailed(let count):
-            """
-            Failed to download \(count == 1 ? "the note" : "\(count) notes") from iCloud. \
-            Check your network connection and try again.
-            """
+            String(localized: """
+                Failed to download \(count) notes from iCloud. \
+                Check your network connection and try again.
+                """)
         case .saveFailed:
-            "Failed to save the note."
+            String(localized: "Failed to save the note.")
         case .deleteFailed:
-            "Failed to delete the note."
+            String(localized: "Failed to delete the note.")
         case .moveFailed:
-            "Failed to move the note."
+            String(localized: "Failed to move the note.")
+        case .bulkMoveFailed(count: 1):
+            String(localized: "Failed to move the note. It remains in place.")
         case .bulkMoveFailed(let count):
-            count == 1
-                ? "Failed to move the note. It remains in place."
-                : "Failed to move \(count) notes. They remain in place."
+            String(localized: "Failed to move \(count) notes. They remain in place.")
         }
     }
 
